@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SR Health Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f5e4;--card:#f4fbf0;--ink:#1d4a2c;--sub:#4f7a5c;--accent:#4fa826;--hi:rgba(255,255,255,.9);--lo:rgba(60,110,60,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17261b;--card:#20352a;--ink:#e6f6dc;--sub:#a5c9ab;--hi:rgba(255,255,255,.08);--lo:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#17261b;--card:#20352a;--ink:#e6f6dc;--sub:#a5c9ab;--hi:rgba(255,255,255,.08);--lo:rgba(0,0,0,.5)}
+html{scroll-padding-top:150px}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:600}
+h1,h2,h3,.price,button{font-family:'Baloo 2','Trebuchet MS',sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 16px 110px}
+.clay{background:var(--card);border-radius:34px;box-shadow:12px 14px 28px var(--lo),-10px -10px 24px var(--hi),inset -6px -8px 14px rgba(0,0,0,.07),inset 6px 8px 14px var(--hi)}
+.btn{border:0;cursor:pointer;color:var(--ink);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:700;font-size:1rem;box-shadow:6px 7px 14px var(--lo),-5px -5px 12px var(--hi),inset -3px -3px 7px rgba(0,0,0,.06),inset 3px 3px 7px var(--hi);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.94);box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+.btn.on,.btn.pri{background:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,.item:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;padding:10px 0;background:var(--bg)}
+.bar{display:flex;gap:12px;align-items:center}
+.logo{font-size:1.9rem;font-weight:800;margin:0;flex:none;line-height:1}.logo span{color:var(--accent)}
+.search{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 20px;font:inherit;color:var(--ink);background:var(--bg);box-shadow:inset 5px 5px 11px var(--lo),inset -5px -5px 11px var(--hi)}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:14px 4px 10px;scrollbar-width:none}.chips .btn{flex:none}
+.tag{text-align:center;color:var(--sub);margin:6px 0 18px}
+section{margin-bottom:30px;padding:24px 20px 28px}
+.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.badge{padding:4px 24px;border-radius:999px;font-size:1.7rem;font-weight:800;margin:0;color:#1d3a24;box-shadow:5px 6px 12px var(--lo),inset -3px -4px 8px rgba(0,0,0,.1),inset 3px 4px 8px rgba(255,255,255,.7)}
+.head p{margin:0;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+.item{border-radius:30px;padding:14px;text-align:center;background:var(--card);box-shadow:8px 10px 20px var(--lo),-6px -6px 16px var(--hi),inset -4px -5px 10px rgba(0,0,0,.05),inset 4px 5px 10px var(--hi)}
+.pic{border-radius:24px;overflow:hidden;aspect-ratio:1;background:#fffdf5;box-shadow:inset 4px 5px 10px rgba(0,0,0,.14),inset -3px -3px 8px rgba(255,255,255,.6)}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.item h3{margin:10px 0 0;font-size:1.08rem;line-height:1.2}
+.note{color:var(--sub);font-size:.85rem;min-height:1.1em}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:6px}
+.price{font-size:1.4rem;font-weight:800}
+.qty{display:flex;align-items:center;gap:8px}.qty .btn{padding:2px 13px;font-size:1.2rem}.qty b{min-width:1.2em}
+.empty{text-align:center;padding:40px;color:var(--sub)}
+.cartbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;padding:13px 28px;font-size:1.1rem;display:none}
+.cartbtn.show{display:block}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}.ov.open{display:block}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:31;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));padding-top:calc(20px + env(safe-area-inset-top,0px));display:none;flex-direction:column;border-radius:34px 0 0 34px;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+.drawer.open{display:flex}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh h2{margin:0}
+.lines{flex:1;overflow:auto;margin:14px 0;display:flex;flex-direction:column;gap:12px;padding:6px}
+.line{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:22px;background:var(--card);box-shadow:5px 6px 12px var(--lo),-4px -4px 10px var(--hi)}
+.line span:first-child{flex:1;line-height:1.2}
+.total{display:flex;justify-content:space-between;font-size:1.5rem;font-weight:800;font-family:'Baloo 2',sans-serif;margin-bottom:10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.acts .wa{grid-column:1/-1}
+footer{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:22px;color:var(--sub);text-align:center}
+footer b{padding:8px 18px;border-radius:999px;background:var(--card);box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi);font-weight:700}
+.one .grid,.cake .grid{grid-template-columns:minmax(220px,340px);justify-content:center}
+@media(max-width:520px){.logo{font-size:1.4rem}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.item{padding:10px;border-radius:24px}.item h3{font-size:.95rem}.price{font-size:1.2rem}}
+@media print{body *{visibility:hidden}.drawer,.drawer *{visibility:visible}.drawer{position:static;box-shadow:none}.acts,.dh .btn,.qty{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sbar{margin:0 0 18px;padding:12px 18px;text-align:center;color:var(--ink);display:none}.sbar.bad{color:#b3261e}
+.nt{color:var(--sub);min-height:1.2em;margin:0 0 8px;text-align:center}
+#aov{z-index:40}.mdl{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 24px));max-height:92vh;overflow:auto;z-index:41;padding:22px 20px;display:none}.mdl.open{display:block}
+.mdl .dh{margin-bottom:14px}.mdl .search{display:block;width:100%;margin-bottom:12px}.mdl .btn{width:100%}.mdl .btn.lk{background:none;box-shadow:none;color:var(--accent);margin-top:6px}
+.er{color:#b3261e;min-height:1.2em;margin:0 0 8px;font-size:.95rem}
+#ac{padding:9px 14px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lcard{position:relative;max-width:640px;margin:0 auto;border-radius:24px;overflow:hidden;line-height:0;box-shadow:0 12px 30px rgba(20,70,20,.28)}
+.lcard img{width:100%;display:block;height:auto}
+.lcard .lso{position:absolute;left:0;top:0;width:100%;height:100%}
+.lcard .ls{transform-box:fill-box;transform-origin:center;animation:lspop .55s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 3px 4px rgba(0,60,0,.45))}
+.lcard.full{animation:lglow 1.6s ease-in-out infinite}
+@keyframes lspop{from{transform:scale(0)}60%{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes lglow{50%{box-shadow:0 0 0 5px rgba(245,197,24,.75),0 12px 34px rgba(245,197,24,.7)}}
+@media(prefers-reduced-motion:reduce){.lcard .ls,.lcard.full{animation:none}}
+.lyw{margin:0 0 24px}.lyw .cap{text-align:center;margin:14px 0 0;font-family:'Baloo 2','Trebuchet MS',sans-serif;font-size:1.2rem;font-weight:700}.lyw .cap.win{color:#c47f00}.lsub{text-align:center;color:var(--sub);margin:6px 0 0}
+#cov{z-index:40}#cg{text-align:center;padding:28px 22px}#cg h2{margin:8px 0;font-size:2rem;color:var(--accent);animation:gpulse 1.2s ease-in-out infinite}#cg p{margin:8px 0;font-size:1.1rem}#cg .gst svg{width:84px;height:84px;fill:#f5c518;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));animation:gspin 2.4s ease-in-out infinite}
+@keyframes gpulse{50%{transform:scale(1.07)}}@keyframes gspin{50%{transform:rotate(18deg) scale(1.12)}}
+.cf{position:fixed;top:35%;width:9px;height:15px;z-index:60;border-radius:2px;pointer-events:none;animation:burst 2.6s cubic-bezier(.1,.7,.3,1) forwards}@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}#cg h2,#cg .gst svg{animation:none}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="bar"><h1 class="logo">SR <span>Health</span></h1><input class="search" id="q" type="search" placeholder="Search juice, tea, salad…" aria-label="Search menu"><button class="btn" id="ac" aria-label="Customer login">Login</button><button class="btn" id="th" aria-label="Toggle dark mode">🌙</button></div>
+<div class="chips" id="chips"></div></div>
+<p class="tag">Fresh Choices · Healthy Life</p>
+<div id="sb" class="sbar clay"></div>
+<div id="lyw" class="lyw"></div>
+<main id="menu"></main>
+<footer class="clay"><b>100% natural ingredients</b><b>No added preservatives</b><b>Freshly prepared</b><b>Taste you’ll love</b></footer>
+</div>
+<button class="btn pri cartbtn" id="cb"></button>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr" aria-label="Your order">
+ <div class="dh"><h2>Your order</h2><button class="btn" id="cl">Close</button></div>
+ <div class="lines" id="ln"></div>
+ <div class="total"><span>Total</span><span id="tt"></span></div>
+ <p class="nt" id="nt"></p>
+ <input class="search" id="nm" placeholder="Your name (optional)" aria-label="Your name">
+ <div class="acts"><button class="btn" id="cp">Copy bill</button><button class="btn" id="pr">Print bill</button><button class="btn pri wa" id="wa">Order on WhatsApp</button><button class="btn" id="cx" style="grid-column:1/-1">Clear order</button></div>
+</aside>
+<div class="ov" id="aov"></div><div class="mdl clay" id="am" role="dialog" aria-modal="true" aria-label="Customer account"><div class="dh"><h2 id="at"></h2><button class="btn" id="ax">Close</button></div><div id="ab"></div></div>
+<div class="ov" id="cov"></div><div class="mdl clay" id="cg" role="dialog" aria-modal="true" aria-label="Congratulations"><div class="gst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><h2>Congratulations!</h2><p>You have collected all 5 stamps.<br><b>You can take any one product FREE!</b></p><p class="lsub">Show this card to the stall owner to claim your free product.</p><button class="btn pri" id="cgx" style="width:100%;margin-top:10px">Great!</button></div>
+<script>
+let D=[],WA_NUMBER='',P={},ST='load',STALLS={};
+window.setMenu=m=>{ST='ok';const C=m.cats||{},I=Object.values(m.items||{}),cl=s=>String(s??'').replace(/[<>"]/g,'').trim(),im=u=>/^(data:image\/|https:\/\/)/.test(u||'')?u:'';
+STALLS=m.stalls||{};WA_NUMBER=String((m.settings||{}).wa||'').replace(/\D/g,'');
+D=Object.entries(C).sort((a,b)=>(a[1].order||0)-(b[1].order||0)).map(([id,c])=>({n:cl(c.name),t:cl(c.tag),c:/^#[0-9a-f]{3,8}$/i.test(c.color)?c.color:'#cdeab0',i:I.filter(p=>p.cat==id&&p.active!==false&&cl(p.name)).sort((a,b)=>(a.order||0)-(b.order||0)).map(p=>({name:cl(p.name),price:+p.price||0,img:im(p.img),note:cl(p.note)}))})).filter(s=>s.n&&s.i.length);
+P={};D.forEach(s=>s.i.forEach(p=>P[p.name]=p));Object.keys(cart).forEach(k=>{if(!P[k])delete cart[k]});if(cat!='All'&&!D.some(s=>s.n==cat))cat='All';save();chips();menu();drawer();stallBar()};
+window.menuErr=()=>{ST='err';menu();stallBar()};
+const $=i=>document.getElementById(i);
+let cart={},cat='All',q='';
+try{cart=JSON.parse(localStorage.getItem('srcart')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('srcart',JSON.stringify(cart))}catch(e){}};
+const esc=s=>s.replace(/'/g,"&#39;");
+function chips(){$('chips').innerHTML=['All',...D.map(s=>s.n)].map(n=>`<button class="btn ${n==cat?'on':''}" data-c="${n}">${n}</button>`).join('')}
+function qtyHtml(n){return n?`<div class="qty"><button class="btn" data-m="${esc(n.name)}" aria-label="Remove one">−</button><b>${n.q}</b><button class="btn" data-a="${esc(n.name)}" aria-label="Add one">+</button></div>`:''}
+function menu(){
+ let h='';
+ D.forEach(s=>{
+  if(cat!='All'&&cat!=s.n)return;
+  const it=s.i.filter(p=>p.name.toLowerCase().includes(q));
+  if(!it.length)return;
+  h+=`<section class="clay ${it.length==1?'one':''}"><div class="head"><h2 class="badge" style="background:${s.c}">${s.n}</h2><p>${s.t}</p></div><div class="grid">${it.map(p=>{const c=cart[p.name]||0;return `<article class="item"><div class="pic">${p.img?`<img src="${p.img}" alt="${p.name}">`:'<span style="display:grid;place-items:center;height:100%;font-size:3rem">🍹</span>'}</div><h3>${p.name}</h3><div class="note">${p.note?'('+p.note+')':''}</div><div class="row"><span class="price">₹${p.price}</span>${c?qtyHtml({name:p.name,q:c}):`<button class="btn pri" data-a="${esc(p.name)}">Add</button>`}</div></article>`}).join('')}</div></section>`;
+ });
+ $('menu').innerHTML=h||`<p class="empty clay">${ST=='load'?'Loading menu…':ST=='err'?'Unable to load the menu. Please check your connection and refresh the page.':q?'No items match your search.':'The menu is not available right now. Please check back soon.'}</p>`;
+}
+function total(){let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*P[k].price}return[n,t]}
+function drawer(){
+ const[n,t]=total();
+ $('cb').classList.toggle('show',n>0);$('cb').textContent=`View order · ${n} item${n>1?'s':''} · ₹${t}`;
+ $('ln').innerHTML=n?Object.keys(cart).map(k=>`<div class="line"><span>${k}<br><small>₹${P[k].price} each</small></span>${qtyHtml({name:k,q:cart[k]})}<b>₹${cart[k]*P[k].price}</b></div>`).join(''):'<p class="empty">Your order is empty. Tap Add on any item.</p>';
+ $('tt').textContent='₹'+t;
+}
+function bill(id){
+ const[n,t]=total();let s=`*SR Health – Order*\n`;if(id)s+=`Order ID: ${id}\n`;const tg=target();if(tg&&tg.id)s+=`Stall: ${tg.name} (${tg.id})\n`;
+ const nm=USER?USER.name:$('nm').value.trim();if(nm)s+=`Name: ${nm}\n`;if(USER)s+=`Mobile: ${USER.mobile}\n`;
+ s+=Object.keys(cart).map(k=>`${cart[k]} x ${k} = ₹${cart[k]*P[k].price}`).join('\n');
+ return s+`\n*Total: ₹${t}*`;
+}
+function ch(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];save();menu();drawer()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a)ch(b.dataset.a.replace(/&#39;/g,"'"),1);
+ else if(b.dataset.m)ch(b.dataset.m.replace(/&#39;/g,"'"),-1);
+ else if(b.dataset.c){cat=b.dataset.c;chips();menu()}
+});
+const open=v=>{$('dr').classList.toggle('open',v);$('ov').classList.toggle('open',v)};
+$('cb').onclick=()=>open(true);$('cl').onclick=$('ov').onclick=()=>open(false);
+$('q').oninput=e=>{q=e.target.value.toLowerCase().trim();menu()};
+$('cx').onclick=()=>{cart={};save();menu();drawer()};
+$('pr').onclick=()=>window.print();
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(bill().replace(/\*/g,''));$('cp').textContent='Copied'}catch(e){$('cp').textContent='Copy failed'}setTimeout(()=>$('cp').textContent='Copy bill',1500)};
+$('wa').onclick=placeOrder;
+$('th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';$('th').textContent=d?'🌙':'☀️'};
+/* ---- stall QR: ?stall=SHOP-1001 ---- */
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let STALL='',USER=null,AM='in',busy=false;
+try{const u=new URLSearchParams(location.search).get('stall');if(u){STALL=u.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');localStorage.setItem('srstall',JSON.stringify({id:STALL,ts:Date.now()}))}else{const x=JSON.parse(localStorage.getItem('srstall')||'null');if(x&&Date.now()-x.ts<432e5)STALL=x.id||''}}catch(e){}
+function stall(){if(!STALL)return{st:'none'};if(ST=='load')return{st:'load'};if(ST=='err')return{st:'err'};const s=STALLS[STALL];return s&&s.active!==false?{st:'ok',id:STALL,name:String(s.name||STALL).replace(/[<>"]/g,''),wa:String(s.wa||'').replace(/\D/g,'')}:{st:'bad'}}
+function stallBar(){const s=stall(),b=$('sb');b.style.display=s.st=='none'?'none':'block';b.className='sbar clay'+(s.st=='bad'||s.st=='err'?' bad':'');
+ b.innerHTML=s.st=='ok'?`Ordering from <b>${h(s.name)}</b> · ${h(s.id)}`:s.st=='bad'?'This stall is not available right now. Please scan the QR code at the stall again, or ask the stall owner.':s.st=='err'?'Could not load stall details. Please check your connection and refresh.':'Checking stall…'}
+function target(){const s=stall();if(s.st=='ok')return{wa:s.wa||WA_NUMBER,name:s.name,id:s.id};if(s.st=='none')return{wa:WA_NUMBER,name:'',id:''};return null}
+function note(t){const e=$('nt');e.textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>e.textContent='',6000)}
+/* ---- customer login (mobile + password) ---- */
+const AE={'auth/email-already-in-use':'This mobile number is already registered. Please sign in.','auth/invalid-credential':'Wrong mobile number or password.','auth/wrong-password':'Wrong mobile number or password.','auth/user-not-found':'Wrong mobile number or password.','auth/weak-password':'Password must be at least 6 characters.','auth/network-request-failed':'No internet connection. Please try again.','auth/too-many-requests':'Too many attempts. Please wait a few minutes.','auth/operation-not-allowed':'Customer login is not switched on yet. Please tell the stall owner.','customer/save-failed':'Could not save your details. Please try again.'};
+const m10=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length==12&&d.startsWith('91'))d=d.slice(2);if(d.length==11&&d[0]=='0')d=d.slice(1);return d};
+function acc(){$('ac').textContent=USER?(USER.name.split(' ')[0]||'Account'):'Login';$('nm').style.display=USER?'none':''}
+window.setUser=u=>{USER=u;acc();lyWatch()};
+function authOpen(mode,msg){AM=mode;const b=$('ab'),f=(id,ph,ty,ac,x)=>`<input class="search" id="${id}" placeholder="${ph}" type="${ty}" autocomplete="${ac}" ${x||''}>`;
+ if(mode=='acct'&&USER){$('at').textContent='My account';b.innerHTML=`<p><b>${h(USER.name)}</b><br>Mobile: ${h(USER.mobile)}</p><button class="btn" id="lo">Log out</button>`;$('lo').onclick=()=>{if(window.CU)window.CU.out();authClose()}}
+ else{const up=mode=='up';$('at').textContent=up?'Create account':'Sign in';
+  b.innerHTML=(msg?`<p class="nt">${h(msg)}</p>`:'')+(up?f('an','Your name','text','name'):'')+f('amob','Mobile number','tel','tel','inputmode="numeric" maxlength="14"')+f('ap','Password (6+ characters)','password',up?'new-password':'current-password')+`<p class="er" id="ae"></p><button class="btn pri" id="as">${up?'Create account':'Sign in'}</button><button class="btn lk" id="sw">${up?'Already registered? Sign in':'New customer? Create an account'}</button>`;
+  $('as').onclick=doAuth;$('sw').onclick=()=>authOpen(up?'in':'up');$('ap').onkeydown=e=>{if(e.key=='Enter')doAuth()}}
+ $('am').classList.add('open');$('aov').classList.add('open')}
+function authClose(){$('am').classList.remove('open');$('aov').classList.remove('open')}
+async function doAuth(){
+ if(busy)return;const up=AM=='up',e=$('ae'),m=m10($('amob').value),p=$('ap').value,n=up?$('an').value.replace(/[<>"]/g,'').trim().slice(0,40):'';
+ e.textContent='';
+ if(up&&n.length<2)return e.textContent='Please enter your name.';
+ if(!/^[6-9]\d{9}$/.test(m))return e.textContent='Enter a valid 10-digit mobile number.';
+ if(p.length<6)return e.textContent='Password must be at least 6 characters.';
+ if(!window.CU)return e.textContent='Login is not ready. Please check your internet and refresh the page.';
+ busy=true;$('as').disabled=true;
+ try{if(up)await window.CU.up(n,m,p);else await window.CU.in(m,p);authClose();note('Signed in. Tap “Order on WhatsApp” to send your order.')}
+ catch(x){e.textContent=AE[x.code]||'Something went wrong. Please try again.'}
+ busy=false;if($('as'))$('as').disabled=false}
+$('ac').onclick=()=>authOpen(USER?'acct':'in');$('ax').onclick=$('aov').onclick=authClose;
+/* ---- place order: save to customer database + WhatsApp to the stall ---- */
+function placeOrder(){
+ const[n,t]=total();if(!n)return note('Your order is empty. Add items first.');
+ if(!USER)return authOpen('in','Please sign in to place your order.');
+ const tg=target();if(!tg)return note('This stall is not available. Please scan the stall QR again.');
+ if(!tg.wa)return note('No WhatsApp number is set for this stall yet.');
+ let id='';try{id=window.CU.order({uid:USER.uid,name:USER.name,mobile:USER.mobile,stall:tg.id,stallName:tg.name,stallWa:tg.wa,items:Object.keys(cart).map(k=>({name:k,qty:cart[k],price:P[k].price})),total:t,ts:Date.now(),status:'sent'})}catch(e){}
+ window.open(`https://wa.me/${tg.wa}?text=${encodeURIComponent(bill(id))}`,'_blank');
+ cart={};save();menu();drawer();note('Order sent on WhatsApp. Your basket is clear — you can add new items for your next order.');
+}
+/* ---- loyalty card: 1 stamp per purchase day, 5 stamps = 1 free product ---- */
+const LX=[378,577,773,968,1167],MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const STAR='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z';
+const dsh=d=>{const p=String(d||'').split('-');return p.length==3?(+p[2])+' '+MS[+p[1]-1]+' '+p[0]:''};
+function lcard(n){return`<div class="lcard${n>=5?' full':''}"><img src="loyalty-card.jpg" alt="SR Health Loyalty Card"><svg class="lso" viewBox="0 0 1536 1024" aria-hidden="true"><defs><radialGradient id="lg" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#9be85f"/><stop offset=".6" stop-color="#3aa52f"/><stop offset="1" stop-color="#1f7a26"/></radialGradient></defs>${LX.map((x,i)=>i<n?`<g class="ls" style="animation-delay:${i*.12}s"><circle cx="${x}" cy="548" r="68" fill="url(#lg)" stroke="#fff" stroke-width="6"/><path d="${STAR}" fill="#fff" transform="translate(${x-41} 507) scale(3.42)"/></g>`:'').join('')}</svg></div>`}
+let LY=null,LYE=false,lyOff=null;
+function lyDraw(){
+ const n=USER&&LY&&!LYE?Math.min(5,+LY.n||0):0;let cap;
+ if(!USER)cap='Sign in to see your stamps. You get 1 stamp on every purchase.';
+ else if(LYE)cap='Your loyalty card could not be loaded right now. Please try again later.';
+ else if(n>=5)cap='Congratulations! Your card is complete — you can take any one product FREE.';
+ else cap=`${n} of 5 stamps collected · ${5-n} more to go`;
+ $('lyw').innerHTML=lcard(n)+`<p class="cap${n>=5?' win':''}">${cap}</p>`+(USER&&LY&&LY.last&&!LYE?`<p class="lsub">Last stamp: ${dsh(LY.last)}</p>`:'')+(USER?'':'<p class="lsub"><button class="btn pri" id="lyb">Sign in</button></p>');
+ const b=$('lyb');if(b)b.onclick=()=>authOpen('in')}
+function lyWatch(){if(lyOff){lyOff();lyOff=null}LY=null;LYE=false;lyDraw();
+ if(USER&&window.LYW)lyOff=window.LYW(USER.mobile,v=>{LY=v;LYE=false;lyDraw();lyCheck()},()=>{LYE=true;lyDraw()})}
+function lyCheck(){const n=LY?+LY.n||0:0;if(!USER||n<5)return;const k='srcel_'+USER.mobile+'_'+(LY.cycle||1);try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}celebrate()}
+function celebrate(){$('cg').classList.add('open');$('cov').classList.add('open');const c=['#4fa826','#f5c518','#ff6b6b','#3aa9ff','#ff9f1c','#b36bff'];
+ for(let i=0;i<70;i++){const e=document.createElement('i'),a=Math.random()*6.28,s=140+Math.random()*320;e.className='cf';e.style.cssText=`--x:${Math.cos(a)*s}px;--y:${Math.sin(a)*s+200}px;--r:${Math.random()*720}deg;background:${c[i%6]};left:${20+Math.random()*60}%`;document.body.append(e);setTimeout(()=>e.remove(),3000)}}
+$('cgx').onclick=$('cov').onclick=()=>{$('cg').classList.remove('open');$('cov').classList.remove('open')};
+chips();menu();stallBar();acc();lyDraw();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getDatabase,ref,onValue,get,set,update,push}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const db=getDatabase(initializeApp({apiKey:"AIzaSyCXiHh2MzWv--s3bn7nTRIboyLNePny-t4",authDomain:"sr-fresh-bite-menu.firebaseapp.com",databaseURL:"https://sr-fresh-bite-menu-default-rtdb.firebaseio.com",projectId:"sr-fresh-bite-menu",storageBucket:"sr-fresh-bite-menu.firebasestorage.app",messagingSenderId:"162791363748",appId:"1:162791363748:web:ad98367ca30523c4518231"}));
+onValue(ref(db,'menu'),s=>window.setMenu(s.val()||{}),e=>{console.error(e);window.menuErr()});
+
+/* ===== Loyalty card: stall owners write it in the main shop database; customers only read it ===== */
+const adb=getDatabase(initializeApp({apiKey:"AIzaSyD7pFYaJ2yfgq-G17pzt4UgVw12jevIXmM",authDomain:"sr-fresh-bite.firebaseapp.com",databaseURL:"https://sr-fresh-bite-default-rtdb.firebaseio.com",projectId:"sr-fresh-bite",storageBucket:"sr-fresh-bite.firebasestorage.app",messagingSenderId:"705119931543",appId:"1:705119931543:web:651c043d2f8ff2ba49edd2"},'main'));
+window.LYW=(m,ok,bad)=>onValue(ref(adb,'loyalty/'+m),s=>ok(s.val()||{n:0,cycle:1}),e=>{console.warn('loyalty',e.code);bad()});
+/* ===== Customer accounts + orders (separate Firebase project: sr-fresh-bite-coustomer) ===== */
+const capp=initializeApp({apiKey:"AIzaSyDmqaUK0swjwyu_wXTd9_dl4wliApHDZ84",authDomain:"sr-fresh-bite-coustomer.firebaseapp.com",databaseURL:"https://sr-fresh-bite-coustomer-default-rtdb.firebaseio.com",projectId:"sr-fresh-bite-coustomer",storageBucket:"sr-fresh-bite-coustomer.firebasestorage.app",messagingSenderId:"83416863031",appId:"1:83416863031:web:4502cce8233c81d242cab2"},'customers'),cauth=getAuth(capp),cdb=getDatabase(capp),mail=m=>m+'@customer.srfreshbite.app';
+onAuthStateChanged(cauth,async u=>{
+ if(!u){window.setUser(null);return}
+ const mobile=(u.email||'').split('@')[0];let p=null;
+ try{p=(await get(ref(cdb,'customers/'+u.uid))).val()}catch(e){console.warn('profile',e.code)}
+ if(!p&&u.displayName)set(ref(cdb,'customers/'+u.uid),{name:u.displayName,mobile,created:Date.now(),lastLogin:Date.now()}).catch(()=>{});
+ window.setUser({uid:u.uid,name:(p&&p.name)||u.displayName||'Customer',mobile:(p&&p.mobile)||mobile});
+});
+window.CU={
+ async up(name,m,pw){const c=await createUserWithEmailAndPassword(cauth,mail(m),pw),u=c.user;
+  try{await updateProfile(u,{displayName:name})}catch(e){}
+  try{await set(ref(cdb,'customers/'+u.uid),{name,mobile:m,created:Date.now(),lastLogin:Date.now()})}catch(e){console.warn('save',e.code);throw{code:'customer/save-failed'}}
+  window.setUser({uid:u.uid,name,mobile:m})},
+ async in(m,pw){const c=await signInWithEmailAndPassword(cauth,mail(m),pw);update(ref(cdb,'customers/'+c.user.uid),{lastLogin:Date.now()}).catch(()=>{})},
+ out:()=>signOut(cauth),
+ order(o){const r=push(ref(cdb,'orders')),code=r.key.slice(-6).toUpperCase();o.code=code;set(r,o).catch(e=>console.warn('order',e.code));return code}
+};
+</script></body></html>
